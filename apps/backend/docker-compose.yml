@@ -1,0 +1,103 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: alfa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-alfa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-alfapassword}
+      POSTGRES_DB: ${POSTGRES_DB:-alfadb}
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-alfa} -d ${POSTGRES_DB:-alfadb}']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  kurrentdb:
+    image: kurrentplatform/kurrentdb:25.0.1-x64-8.0-jammy
+    container_name: alfa-kurrentdb
+    restart: unless-stopped
+    command: --insecure --run-projections=All --start-standard-projections=true
+    environment:
+      - KURRENTDB_CLUSTER_SIZE=1
+    ports:
+      - '2113:2113' # HTTP API & Admin UI
+      - '1113:1113' # TCP
+    volumes:
+      - kurrentdb_data:/var/lib/kurrentdb
+      - kurrentdb_logs:/var/log/kurrentdb
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -f http://localhost:2113/health/live || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  minio:
+    image: minio/minio:latest
+    container_name: alfa-minio
+    restart: unless-stopped
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: alfa-api
+    restart: unless-stopped
+    ports:
+      - '4000:4000'
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-alfa}:${POSTGRES_PASSWORD:-alfapassword}@db:5432/${POSTGRES_DB:-alfadb}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:4000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      NODE_ENV: production
+      KURRENTDB_CONNECTION_STRING: kurrentdb://kurrentdb:2113?tls=false
+      FILE_STORAGE_TYPE: ${FILE_STORAGE_TYPE:-local}
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_BUCKET: ${MINIO_BUCKET:-alfa-uploads}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1G
+        reservations:
+          cpus: '1'
+          memory: 512M
+    depends_on:
+      db:
+        condition: service_healthy
+      kurrentdb:
+        condition: service_started
+    healthcheck:
+      test: ['CMD-SHELL', 'bun -e "fetch(\"http://localhost:4000/health\").then(r=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))"']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  postgres_data:
+  kurrentdb_data:
+  kurrentdb_logs:
+  minio_data:

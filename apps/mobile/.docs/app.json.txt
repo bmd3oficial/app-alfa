@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Alfa Soluções",
+    "slug": "Alfa",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icons/icon-logo.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/alfa-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1B222B"
+    },
+    "ios": {
+      "bundleIdentifier": "br.com.alfasolucoeselogistica.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Precisamos acessar sua galeria para selecionar imagens.",
+        "NSCameraUsageDescription": "Precisamos acessar a câmera para tirar fotos."
+      }
+    },
+    "android": {
+      "package": "br.com.alfasolucoeselogistica.app",
+      "versionCode": 4,
+      "icon": "./assets/icons/icon-logo.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icons/icon.png",
+        "backgroundColor": "#1B222B"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/icons/icon.png"
+    },
+    "plugins": ["expo-router", "expo-font", "react-native-edge-to-edge"],
+    "scheme": "meuapptsrouter",
+    "entryPoint": "expo-router/entry"
+  }
+}

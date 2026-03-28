@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1768597167282,
+      "tag": "0000_stiff_roland_deschain",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1768935085338,
+      "tag": "0001_mighty_sunspot",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1768935716186,
+      "tag": "0002_fluffy_firelord",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1770907550848,
+      "tag": "0003_fix_fleet_vehicle_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1770989030101,
+      "tag": "0004_add_operations_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1771369290363,
+      "tag": "0005_zippy_dexter_bennett",
+      "breakpoints": true
+    }
+  ]
+}

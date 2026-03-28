@@ -1,0 +1,18 @@
+{
+  "name": "@alfa/api-types",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./backend-app": {
+      "types": "./src/backend-app.type.ts",
+      "default": "./src/backend-app.type.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

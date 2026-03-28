@@ -1,0 +1,16 @@
+node_modules
+tests
+coverage
+docs
+scripts
+!scripts/migrate.ts
+!scripts/entrypoint.sh
+.git
+.github
+.env*
+*.md
+.test-runner.lock
+uploads
+dist
+.idea
+.DS_Store

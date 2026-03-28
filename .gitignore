@@ -1,0 +1,16 @@
+node_modules
+.turbo
+.prettiercache
+.env.docker
+
+# Web
+apps/web/.next
+apps/web/.next-web
+
+# Expo / Mobile
+apps/mobile/.expo
+apps/mobile/dist
+
+# General
+*.log
+apps/_web_preflatten

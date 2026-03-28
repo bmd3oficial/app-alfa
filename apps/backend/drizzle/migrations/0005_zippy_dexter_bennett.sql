@@ -1,0 +1,1 @@
+ALTER TABLE "domain_events" ADD COLUMN "event_version" integer DEFAULT 1 NOT NULL;

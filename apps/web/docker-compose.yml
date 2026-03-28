@@ -1,0 +1,54 @@
+# ===================================
+# NOTA IMPORTANTE
+# ===================================
+# Este docker-compose.yml roda APENAS o frontend isoladamente.
+#
+# Para rodar o projeto completo (backend + frontend + database):
+# Use o docker-compose.yml na RAIZ do projeto: /bmd3/docker-compose.yml
+#
+# Este arquivo é útil apenas para desenvolvimento isolado do frontend
+# ou para deploy em produção (Easypanel).
+# ===================================
+
+version: "3.8"
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Para desenvolvimento local, use: http://localhost:8000
+        # Para produção, use a URL do backend em produção
+        - NEXT_PUBLIC_BACKEND_URL=${NEXT_PUBLIC_BACKEND_URL:-https://alfa-dashboard-alfa-backend.uaoswc.easypanel.host}
+    container_name: alfa-frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_BACKEND_URL=${NEXT_PUBLIC_BACKEND_URL:-https://alfa-dashboard-alfa-backend.uaoswc.easypanel.host}
+    networks:
+      - alfa-network
+
+  # Development service with hot-reload (uncomment when needed)
+  # frontend-dev:
+  #   build:
+  #     context: .
+  #     target: deps
+  #   command: npm run dev
+  #   volumes:
+  #     - .:/app
+  #     - /app/node_modules
+  #     - /app/.next
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     - NODE_ENV=development
+  #     # - NEXT_PUBLIC_API_URL=http://backend:8000
+  #   networks:
+  #     - alfa-network
+
+networks:
+  alfa-network:
+    driver: bridge

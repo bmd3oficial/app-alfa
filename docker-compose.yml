@@ -1,0 +1,152 @@
+services:
+  workspace-install:
+    image: oven/bun:1.3-alpine
+    working_dir: /workspace
+    command: sh -lc "bun install --frozen-lockfile"
+    restart: 'no'
+    volumes:
+      - ./:/workspace
+      - workspace_node_modules:/workspace/node_modules
+      - backend_node_modules:/workspace/apps/backend/node_modules
+      - web_node_modules:/workspace/apps/web/node_modules
+      - mobile_node_modules:/workspace/apps/mobile/node_modules
+      - bun_cache:/root/.bun/install/cache
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-alfa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-alfapassword}
+      POSTGRES_DB: ${POSTGRES_DB:-alfadb}
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-alfa} -d ${POSTGRES_DB:-alfadb}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  kurrentdb:
+    image: kurrentplatform/kurrentdb:25.0.1-x64-8.0-jammy
+    restart: unless-stopped
+    command: --insecure --run-projections=All --start-standard-projections=true
+    environment:
+      KURRENTDB_CLUSTER_SIZE: '1'
+    ports:
+      - '2113:2113'
+      - '1113:1113'
+    volumes:
+      - kurrentdb_data:/var/lib/kurrentdb
+      - kurrentdb_logs:/var/log/kurrentdb
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio_data:/data
+
+  minio-init:
+    image: minio/mc:latest
+    restart: 'no'
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: /bin/sh
+    command: >-
+      -lc "until mc alias set local http://minio:9000 ${MINIO_ACCESS_KEY:-minioadmin} ${MINIO_SECRET_KEY:-minioadmin}; do sleep 1; done &&
+      mc mb -p local/${MINIO_BUCKET:-alfa-uploads} || true &&
+      mc anonymous set private local/${MINIO_BUCKET:-alfa-uploads} || true"
+
+  backend:
+    image: oven/bun:1.3-alpine
+    working_dir: /workspace
+    command: >-
+      sh -lc "bun run --cwd apps/backend db:migrate:prod && bun run --cwd apps/backend dev"
+    restart: unless-stopped
+    depends_on:
+      workspace-install:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      kurrentdb:
+        condition: service_started
+      minio:
+        condition: service_started
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-alfa}:${POSTGRES_PASSWORD:-alfapassword}@db:5432/${POSTGRES_DB:-alfadb}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-dev-only-super-secret-12345-abcdef}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:4000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      PORT: ${API_PORT:-4000}
+      NODE_ENV: development
+      KURRENTDB_CONNECTION_STRING: ${KURRENTDB_CONNECTION_STRING:-kurrentdb://kurrentdb:2113?tls=false}
+      FILE_STORAGE_TYPE: ${FILE_STORAGE_TYPE:-minio}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
+      MINIO_BUCKET: ${MINIO_BUCKET:-alfa-uploads}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+    ports:
+      - '4000:4000'
+    volumes:
+      - ./:/workspace
+      - workspace_node_modules:/workspace/node_modules
+      - backend_node_modules:/workspace/apps/backend/node_modules
+      - web_node_modules:/workspace/apps/web/node_modules
+      - mobile_node_modules:/workspace/apps/mobile/node_modules
+      - bun_cache:/root/.bun/install/cache
+    healthcheck:
+      test: ['CMD-SHELL', 'bun -e "fetch(\"http://localhost:4000/health\").then(r=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))"']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  web:
+    image: node:20-alpine
+    working_dir: /workspace
+    command: >-
+      sh -lc "npm --prefix apps/web run dev -- --hostname 0.0.0.0 --port 3000"
+    restart: unless-stopped
+    depends_on:
+      workspace-install:
+        condition: service_completed_successfully
+      backend:
+        condition: service_started
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_BACKEND_URL: ${NEXT_PUBLIC_BACKEND_URL:-http://localhost:4000}
+      CHOKIDAR_USEPOLLING: ${CHOKIDAR_USEPOLLING:-true}
+      WATCHPACK_POLLING: ${WATCHPACK_POLLING:-true}
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./:/workspace
+      - workspace_node_modules:/workspace/node_modules
+      - backend_node_modules:/workspace/apps/backend/node_modules
+      - web_node_modules:/workspace/apps/web/node_modules
+      - mobile_node_modules:/workspace/apps/mobile/node_modules
+      - web_next_cache:/workspace/apps/web/.next-web
+
+volumes:
+  workspace_node_modules:
+  backend_node_modules:
+  web_node_modules:
+  mobile_node_modules:
+  web_next_cache:
+  bun_cache:
+  postgres_data:
+  kurrentdb_data:
+  kurrentdb_logs:
+  minio_data:

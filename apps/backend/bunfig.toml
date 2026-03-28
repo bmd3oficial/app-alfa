@@ -1,0 +1,18 @@
+# Bun configuration file
+# See: https://bun.sh/docs/runtime/bunfig
+
+[test]
+# Test timeout per test (in ms)
+timeout = 30000
+
+# Rerun failing tests on failure
+retries = 0
+
+# Load test environment variables before any test file.
+# This ensures DATABASE_URL and TEST_DATABASE_URL point to alfadb_test,
+# overriding the values from .env which point to the main alfadb.
+preload = ["./tests/preload.ts"]
+
+# Coverage directory and reporters (activated via --coverage flag)
+coverageDir = "coverage"
+coverageReporter = ["text", "lcov"]

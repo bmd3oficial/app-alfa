@@ -1,0 +1,34 @@
+{
+  "name": "@alfa/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./shared/http-envelope": {
+      "types": "./src/shared/http-envelope.contract.ts",
+      "default": "./src/shared/http-envelope.contract.ts"
+    },
+    "./identity/users": {
+      "types": "./src/identity/users.contract.ts",
+      "default": "./src/identity/users.contract.ts"
+    },
+    "./identity/permission-groups": {
+      "types": "./src/identity/permission-groups.contract.ts",
+      "default": "./src/identity/permission-groups.contract.ts"
+    },
+    "./identity/permissions": {
+      "types": "./src/identity/permissions.contract.ts",
+      "default": "./src/identity/permissions.contract.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.47",
+    "elysia": "1.4.22"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

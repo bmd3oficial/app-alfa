@@ -1,0 +1,12 @@
+node_modules
+.turbo
+*.log
+
+apps/web/.next
+apps/web/.next-web
+apps/mobile/.expo
+apps/mobile/dist
+
+coverage
+build
+dist

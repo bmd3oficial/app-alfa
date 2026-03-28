@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="26.989799"
+   height="29.337545"
+   viewBox="0 0 26.989799 29.337545"
+   fill="none"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="Logo.svg"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
+   inkscape:export-filename="favicon.ico"
+   inkscape:export-xdpi="28.799999"
+   inkscape:export-ydpi="28.799999"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs5" />
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="8.0681818"
+     inkscape:cx="51.808451"
+     inkscape:cy="25.71831"
+     inkscape:window-width="1920"
+     inkscape:window-height="1052"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg5">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="26.989799"
+       height="29.337545"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <path
+     d="m 15.6892,25.222345 1.9455,-9.0515 6.113,-3.7979 v 7.0882 c -3.2062,1.0906 -5.989,3.0861 -8.0585,5.7612 z m -12.44688,-5.7612 v -7.0882 l 6.11302,3.7979 1.94546,9.052 c -2.06943,-2.675 -4.85224,-4.6708 -8.05848,-5.7617 z m 7.31498,-9.2886 h 5.8752 l 7.3152,-6.09342 v 4.47678 l -8.9937,5.58754 -1.259,5.8574 -1.2589,-5.8574 -8.99378,-5.58754 V 4.079385 Z M 23.5787,1.0020617e-8 15.2588,6.930235 H 11.731 L 3.41138,1.0020617e-8 H 0 V 21.917945 l 1.21152,0.3167 c 3.5454,0.9257 6.54778,3.171 8.45385,6.321 l 0.47343,0.7819 h 6.7122 l 0.4734,-0.7819 c 1.9061,-3.1503 4.9085,-5.3953 8.4541,-6.321 l 1.2113,-0.3167 V 1.0020617e-8 Z"
+     fill="#fd0544"
+     id="path5" />
+</svg>

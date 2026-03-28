@@ -1,0 +1,18 @@
+- FROTA:
+  > IMPLEMENTOS:
+    ✔ CORRIGIR LAYOUT DE COMENTARIOS @started(25-08-11 18:07) @done(25-08-11 18:26)
+
+  > ABASTECIMENTOS: 
+    ✔ NENHUM CAMPO TA FAZENDO PESQUISA: @done(25-08-11 17:28)
+      > CAMPOS: 
+        ✔ FORNECEDOR @started(25-08-10 22:07) @done(25-08-10 22:09)
+        ✔ PLACA @started(25-08-11 17:18) @done(25-08-11 17:27)
+        ✔ MOTORISTA @started(25-08-10 22:09) @done(25-08-10 22:09)
+        ✔ CLIENTE @started(25-08-10 22:07) @done(25-08-10 22:08)
+
+- VPS:
+  > Deploy:
+    ☐ Fazer o deploy do backend
+    ☐ Fazer o deploy do frontend
+    ☐ Subir o banco de dados
+    

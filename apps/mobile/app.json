@@ -2,7 +2,7 @@
   "expo": {
     "name": "Alfa Soluções",
     "slug": "Alfa",
-    "version": "1.0.2",
+    "version": "1.0.9",
     "orientation": "portrait",
     "icon": "./assets/icons/icon-logo.png",
     "userInterfaceStyle": "light",
@@ -14,7 +14,7 @@
     },
     "android": {
       "package": "br.com.alfasolucoeselogistica.app",
-      "versionCode": 7,
+      "versionCode": 19,
       "icon": "./assets/icons/icon-logo.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icons/icon.png",
@@ -30,7 +30,30 @@
     "web": {
       "favicon": "./assets/icons/icon.png"
     },
-    "plugins": ["expo-router", "expo-font", "react-native-edge-to-edge"],
-    "scheme": "meuapptsrouter"
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "react-native-edge-to-edge",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "enableMinifyInReleaseBuilds": true,
+            "useLegacyPackaging": false,
+            "extraProguardRules": "-keep class com.facebook.jni.** { *; }"
+          }
+        }
+      ]
+    ],
+    "scheme": "meuapptsrouter",
+    "extra": {
+      "eas": {
+        "projectId": "ae1ce677-ade3-443a-8a79-6e216504319d"
+      }
+    }
   }
 }

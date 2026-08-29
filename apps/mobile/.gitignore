@@ -32,6 +32,11 @@ yarn-error.*
 # local env files
 .env*.local
 
+# android signing
+*.jks
+*.keystore
+credentials.json
+
 # typescript
 *.tsbuildinfo
 

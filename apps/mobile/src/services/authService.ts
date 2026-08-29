@@ -6,7 +6,7 @@ import { logger } from "../utils/logger";
 
 const API_URL =
   Constants.expoConfig?.extra?.API_URL ??
-  "https://alfa-dashboard-alfa-backend.uaoswc.easypanel.host";
+  "https://api.alfasolucoeselogistica.com.br";
 
 // Configurar timeout global do axios
 const apiClient = axios.create({

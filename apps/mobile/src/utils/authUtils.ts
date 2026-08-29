@@ -7,7 +7,7 @@ import { logger } from "./logger";
 
 const API_URL =
   Constants.expoConfig?.extra?.API_URL ??
-  "https://alfa-dashboard-alfa-backend.uaoswc.easypanel.host";
+  "https://api.alfasolucoeselogistica.com.br";
 
 export const isTokenExpired = (token: string): boolean => {
   try {
